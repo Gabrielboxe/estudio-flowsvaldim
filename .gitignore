@@ -1,0 +1,23 @@
+# Dependências
+node_modules/
+
+# Builds e pacotes gerados
+dist/
+dist-ssr/
+release/
+
+# Binários pesados baixados automaticamente por scripts/setup-ffmpeg.mjs
+bin/win32/*.exe
+bin/win32/*.gz
+
+# Pasta de dados portáteis gerada em tempo de execução
+Estudio-Flowsvaldim-Dados/
+Flowsvaldim-Dados/
+StudioFlow-Dados/
+
+# Logs e arquivos de editor
+public/*.zip
+*.log
+*.local
+.DS_Store
+Thumbs.db

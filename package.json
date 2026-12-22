@@ -1,0 +1,78 @@
+{
+  "name": "estudio-flowsvaldim",
+  "productName": "Estudio Flowsvaldim",
+  "description": "Estúdio Flowsvaldim — Plataforma Portátil com IA para Roteiros e Edição de Vídeo/Áudio para YouTube",
+  "author": "Estúdio Flowsvaldim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "electron:start": "electron .",
+    "setup:ffmpeg": "node scripts/setup-ffmpeg.mjs",
+    "pack:win": "npm run setup:ffmpeg && npm run build && electron-builder --win portable zip --x64",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "build": {
+    "appId": "com.estudioflowsvaldim.portable",
+    "productName": "Estudio Flowsvaldim",
+    "compression": "normal",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/win32",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "artifactName": "Estudio-Flowsvaldim-${version}-win.${ext}",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Estudio-Flowsvaldim-Portable-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}
