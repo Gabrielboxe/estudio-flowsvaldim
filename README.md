@@ -35,7 +35,7 @@ O **Estúdio Flowsvaldim** é um aplicativo desktop **100% portátil para Window
 
 ## Como usar no Windows (Modo Portátil — Sem Instalação)
 
-Na pasta `release/` estão disponíveis dois formatos portáteis prontos para Windows 64-bits:
+Baixe a versão mais recente pronta para Windows 64-bits diretamente na aba **[Releases do Repositório](https://github.com/Gabrielboxe/estudio-flowsvaldim/releases/latest)** (ou na pasta `release/` ao compilar localmente):
 
 - **`Estudio-Flowsvaldim-Portable-1.0.0.exe`**: Executável portátil único. Basta colocar em qualquer pasta (ou pendrive) e dar dois cliques.
 - **`Estudio-Flowsvaldim-1.0.0-win.zip`**: Pasta portátil compactada. Basta extrair em qualquer lugar (ou pendrive) e abrir `Estudio Flowsvaldim.exe`.
