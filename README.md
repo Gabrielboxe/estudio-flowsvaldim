@@ -33,14 +33,15 @@ O **Estúdio Flowsvaldim** é um aplicativo desktop **100% portátil para Window
 
 ---
 
-## Como usar no Windows (Modo Portátil — Sem Instalação)
+## Como usar no Windows (Executável Portátil ou Instalador)
 
-Baixe a versão mais recente pronta para Windows 64-bits diretamente na aba **[Releases do Repositório](https://github.com/Gabrielboxe/estudio-flowsvaldim/releases/latest)** (ou na pasta `release/` ao compilar localmente):
+Baixe os executáveis prontos para Windows 64-bits diretamente na aba **[Releases do Repositório](https://github.com/Gabrielboxe/estudio-flowsvaldim/releases/latest)**:
 
-- **`Estudio-Flowsvaldim-Portable-1.0.0.exe`**: Executável portátil único. Basta colocar em qualquer pasta (ou pendrive) e dar dois cliques.
-- **`Estudio-Flowsvaldim-1.0.0-win.zip`**: Pasta portátil compactada. Basta extrair em qualquer lugar (ou pendrive) e abrir `Estudio Flowsvaldim.exe`.
+- **`Estudio-Flowsvaldim-Portable-1.1.0.exe`**: Executável portátil único — basta colocar em qualquer pasta (ou pendrive) e dar dois cliques, sem instalar.
+- **`Estudio-Flowsvaldim-Instalador-1.1.0.exe`**: Instalador clássico para Windows com atalho automático na Área de Trabalho e Menu Iniciar.
+- **`Estudio-Flowsvaldim-1.1.0-win.zip`**: Pasta portátil compactada (extraia e abra `Estudio Flowsvaldim.exe`).
 
-Ao abrir, o aplicativo cria automaticamente a pasta **`Estudio-Flowsvaldim-Dados/`** ao lado do executável contendo:
+Ao abrir no modo portátil, o aplicativo cria automaticamente a pasta **`Estudio-Flowsvaldim-Dados/`** ao lado do executável contendo:
 - `roteiros.json` — Todos os roteiros salvos
 - `projeto_ativo.json` — Projeto de edição atual
 - `configuracoes.json` — Preferências e configuração de IA
@@ -50,20 +51,16 @@ Ao abrir, o aplicativo cria automaticamente a pasta **`Estudio-Flowsvaldim-Dados
 
 ---
 
-## Como rodar ou compilar a partir do código-fonte
+## Como gerar o executável (.exe) direto no seu PC Windows
+
+Se você clonou este repositório no Windows, basta dar **dois cliques em `gerar-executavel.bat`** (ou rodar no terminal):
 
 ```bash
 # Instalar dependências
 npm install
 
-# Rodar interface em modo desenvolvimento
-npm run dev
-
-# Abrir janela desktop Electron local
-npm run electron:start
-
-# Gerar pacotes portáteis para Windows (.exe e .zip) em release/
-npm run pack:win
+# Gerar os executáveis (.exe Portátil e Instalador) na pasta release/
+npm run pack:exe
 ```
 
 ---

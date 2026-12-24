@@ -17,12 +17,26 @@ protocol.registerSchemesAsPrivileged([
   },
 ]);
 
+function isDirWritable(dirPath) {
+  try {
+    fs.accessSync(dirPath, fs.constants.W_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function resolvePortableBaseDir() {
   if (process.env.PORTABLE_EXECUTABLE_DIR) {
     return process.env.PORTABLE_EXECUTABLE_DIR;
   }
   if (app.isPackaged) {
-    return path.dirname(app.getPath('exe'));
+    const exeDir = path.dirname(app.getPath('exe'));
+    if (isDirWritable(exeDir)) {
+      return exeDir;
+    }
+    // Fallback when installed in a read-only system folder (e.g. Program Files)
+    return app.getPath('documents');
   }
   return process.cwd();
 }
@@ -65,6 +79,7 @@ function toMediaUrl(filePath) {
 let mainWindow = null;
 
 function createMainWindow() {
+  const iconPath = path.join(__dirname, '..', 'build', 'icon.png');
   mainWindow = new BrowserWindow({
     width: 1440,
     height: 900,
@@ -72,6 +87,7 @@ function createMainWindow() {
     minHeight: 720,
     backgroundColor: '#12151b',
     title: 'Estúdio Flowsvaldim — Criador Portátil para YouTube',
+    icon: fs.existsSync(iconPath) ? iconPath : undefined,
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),

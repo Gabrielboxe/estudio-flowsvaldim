@@ -1,4 +1,4 @@
-name: Build Windows Portable (.exe & .zip)
+name: Build Windows Executables (.exe & .zip)
 
 on:
   push:
@@ -21,17 +21,17 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies (with Windows native Rollup/Esbuild binaries)
+      - name: Install dependencies (with Windows native binaries)
         shell: bash
         run: rm -f package-lock.json && npm install --no-audit --no-fund
 
-      - name: Build Windows Portable packages
+      - name: Build Windows Portable + Installer (.exe) and .zip
         run: npm run pack:win
 
-      - name: Upload Portable Artifacts
+      - name: Upload Windows Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Estudio-Flowsvaldim-Windows-Portable
+          name: Estudio-Flowsvaldim-Windows
           path: |
             release/*.exe
             release/*.zip
@@ -40,15 +40,16 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: Estúdio Flowsvaldim ${{ github.ref_name }} — Portátil para Windows
+          name: Estúdio Flowsvaldim ${{ github.ref_name }} — Executáveis para Windows
           body: |
-            ## Estúdio Flowsvaldim (Windows 64-bits — 100% Portátil)
+            ## Estúdio Flowsvaldim ${{ github.ref_name }} (Windows 64-bits)
 
-            Aplicativo desktop portátil completo para criação de vídeos para o YouTube (Roteiros com IA, Teleprompter com gravação de voz e Editor Visual Multi-Faixa com FFmpeg integrado).
+            Estúdio completo para criação de vídeos para o YouTube — com Roteiros IA, Teleprompter com gravação de voz, Editor Visual Multi-Faixa, ícone próprio e `ffmpeg.exe` já embutido.
 
-            ### Qual arquivo baixar?
-            - **`Estudio-Flowsvaldim-Portable-1.0.0.exe`**: Executável portátil único — basta colocar em qualquer pasta ou pendrive e abrir com dois cliques (não precisa instalar).
-            - **`Estudio-Flowsvaldim-1.0.0-win.zip`**: Pasta portátil compactada — basta extrair em qualquer pasta ou pendrive e executar `Estudio Flowsvaldim.exe`.
+            ### Qual executável baixar?
+            - **`Estudio-Flowsvaldim-Portable-1.1.0.exe`** *(Recomendado para pendrive / sem instalação)*: Executável portátil único — basta dar dois cliques para abrir.
+            - **`Estudio-Flowsvaldim-Instalador-1.1.0.exe`** *(Instalador clássico Windows)*: Instala no PC com atalho automático na Área de Trabalho e no Menu Iniciar.
+            - **`Estudio-Flowsvaldim-1.1.0-win.zip`**: Pasta portátil compactada (basta extrair e abrir `Estudio Flowsvaldim.exe`).
           files: |
             release/*.exe
             release/*.zip

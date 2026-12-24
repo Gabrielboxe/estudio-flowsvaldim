@@ -3,7 +3,7 @@
   "productName": "Estudio Flowsvaldim",
   "description": "Estúdio Flowsvaldim — Plataforma Portátil com IA para Roteiros e Edição de Vídeo/Áudio para YouTube",
   "author": "Estúdio Flowsvaldim",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
@@ -12,7 +12,8 @@
     "build": "tsc -b && vite build",
     "electron:start": "electron .",
     "setup:ffmpeg": "node scripts/setup-ffmpeg.mjs",
-    "pack:win": "npm run setup:ffmpeg && npm run build && electron-builder --win portable zip --x64",
+    "pack:exe": "npm run setup:ffmpeg && npm run build && electron-builder --win portable nsis --x64",
+    "pack:win": "npm run setup:ffmpeg && npm run build && electron-builder --win portable nsis zip --x64",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -22,11 +23,14 @@
     "compression": "normal",
     "asar": true,
     "directories": {
-      "output": "release"
+      "output": "release",
+      "buildResources": "build"
     },
     "files": [
       "dist/**/*",
-      "electron/**/*"
+      "electron/**/*",
+      "build/icon.png",
+      "build/icon.ico"
     ],
     "extraResources": [
       {
@@ -38,11 +42,18 @@
       }
     ],
     "win": {
-      "signAndEditExecutable": false,
+      "icon": "build/icon.ico",
+      "signExecutable": false,
       "artifactName": "Estudio-Flowsvaldim-${version}-win.${ext}",
       "target": [
         {
           "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
           "arch": [
             "x64"
           ]
@@ -57,6 +68,15 @@
     },
     "portable": {
       "artifactName": "Estudio-Flowsvaldim-Portable-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Estúdio Flowsvaldim",
+      "artifactName": "Estudio-Flowsvaldim-Instalador-${version}.exe"
     }
   },
   "dependencies": {
