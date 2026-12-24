@@ -12,8 +12,8 @@
     "build": "tsc -b && vite build",
     "electron:start": "electron .",
     "setup:ffmpeg": "node scripts/setup-ffmpeg.mjs",
-    "pack:exe": "npm run setup:ffmpeg && npm run build && electron-builder --win portable nsis --x64",
-    "pack:win": "npm run setup:ffmpeg && npm run build && electron-builder --win portable nsis zip --x64",
+    "pack:exe": "npm run setup:ffmpeg && npm run build && electron-builder --win portable nsis --x64 --publish never",
+    "pack:win": "npm run setup:ffmpeg && npm run build && electron-builder --win portable nsis zip --x64 --publish never",
     "lint": "oxlint",
     "preview": "vite preview"
   },
