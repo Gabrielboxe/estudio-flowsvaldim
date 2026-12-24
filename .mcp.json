@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "estudio-flowsvaldim": {
+      "command": "node",
+      "args": [
+        "./mcp-server/index.mjs"
+      ]
+    }
+  }
+}

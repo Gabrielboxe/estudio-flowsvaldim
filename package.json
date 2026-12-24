@@ -14,6 +14,10 @@
     "setup:ffmpeg": "node scripts/setup-ffmpeg.mjs",
     "pack:exe": "npm run setup:ffmpeg && npm run build && electron-builder --win portable nsis --x64 --publish never",
     "pack:win": "npm run setup:ffmpeg && npm run build && electron-builder --win portable nsis zip --x64 --publish never",
+    "mcp:setup": "npm --prefix mcp-server install",
+    "mcp:start": "node mcp-server/index.mjs",
+    "mcp:install-claude": "node mcp-server/scripts/configurar-claude-desktop.mjs",
+    "mcp:test": "node mcp-server/test-mcp.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

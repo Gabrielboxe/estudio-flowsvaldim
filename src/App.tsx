@@ -113,6 +113,8 @@ export function App() {
   const [project, setProject] = useState<VideoProject | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const lastScriptsJsonRef = useRef<string>('');
+  const lastProjectJsonRef = useRef<string>('');
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -131,17 +133,25 @@ export function App() {
         'configuracoes',
         DEFAULT_SETTINGS
       );
-      const loadedScripts = await loadPortableData<ScriptDocument[]>(
-        'roteiros',
-        INITIAL_SCRIPTS
-      );
+      const savedScripts = await loadPortableData<ScriptDocument[] | null>('roteiros', null);
       const savedProject = await loadPortableData<VideoProject | null>('projeto_ativo', null);
       const initialProject = savedProject || (await createStarterProject());
+      const validScripts =
+        savedScripts && savedScripts.length > 0 ? savedScripts : INITIAL_SCRIPTS;
+
+      // Seed portable files on first launch so external MCP clients (e.g. Claude) see them immediately
+      if (!savedScripts) {
+        savePortableData('roteiros', validScripts);
+      }
+      if (!savedProject) {
+        savePortableData('projeto_ativo', initialProject);
+      }
 
       if (!mounted) return;
       setEnvInfo(info);
       setSettings({ ...DEFAULT_SETTINGS, ...loadedSettings });
-      const validScripts = loadedScripts.length > 0 ? loadedScripts : INITIAL_SCRIPTS;
+      lastScriptsJsonRef.current = JSON.stringify(validScripts);
+      lastProjectJsonRef.current = JSON.stringify(initialProject);
       setScripts(validScripts);
       setActiveScriptId(validScripts[0].id);
       setProject(initialProject);
@@ -152,6 +162,42 @@ export function App() {
     };
   }, []);
 
+  // Live sync when external tools (such as Estúdio Flowsvaldim MCP via Claude) update portable JSON files
+  useEffect(() => {
+    if (!isLoaded || !window.studioDesktop) return;
+
+    const syncFromDisk = async () => {
+      const diskScripts = await loadPortableData<ScriptDocument[] | null>('roteiros', null);
+      const diskProject = await loadPortableData<VideoProject | null>('projeto_ativo', null);
+      let changed = false;
+
+      if (diskScripts && diskScripts.length > 0) {
+        const serialized = JSON.stringify(diskScripts);
+        if (serialized !== lastScriptsJsonRef.current) {
+          lastScriptsJsonRef.current = serialized;
+          setScripts(diskScripts);
+          changed = true;
+        }
+      }
+
+      if (diskProject) {
+        const serialized = JSON.stringify(diskProject);
+        if (serialized !== lastProjectJsonRef.current) {
+          lastProjectJsonRef.current = serialized;
+          setProject(diskProject);
+          changed = true;
+        }
+      }
+
+      if (changed) {
+        showToast('Sincronizado com alterações externas (MCP / Claude)!');
+      }
+    };
+
+    window.addEventListener('focus', syncFromDisk);
+    return () => window.removeEventListener('focus', syncFromDisk);
+  }, [isLoaded, showToast]);
+
   // Auto-persist changes to portable folder
   const handleUpdateSettings = useCallback((next: StudioSettings) => {
     setSettings(next);
@@ -159,11 +205,13 @@ export function App() {
   }, []);
 
   const handleUpdateScripts = useCallback((next: ScriptDocument[]) => {
+    lastScriptsJsonRef.current = JSON.stringify(next);
     setScripts(next);
     savePortableData('roteiros', next);
   }, []);
 
   const handleUpdateProject = useCallback((next: VideoProject) => {
+    lastProjectJsonRef.current = JSON.stringify(next);
     setProject(next);
     savePortableData('projeto_ativo', next);
   }, []);

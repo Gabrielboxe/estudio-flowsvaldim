@@ -65,8 +65,17 @@ npm run pack:exe
 
 ---
 
+## Integração MCP com Claude (Claude Desktop & Claude Code)
+
+O Estúdio Flowsvaldim possui um **servidor MCP (`mcp-server/`)** nativo para conectar o **Claude Desktop** ou **Claude Code** diretamente à sua biblioteca de roteiros e à timeline do editor:
+- **Instalação rápida no Windows**: dê dois cliques em `instalar-mcp-claude.bat` (ou rode `npm run mcp:setup && npm run mcp:install-claude`).
+- **Sincronização ao vivo**: roteiros e legendas criados pelo Claude aparecem automaticamente ao voltar para a janela do Estúdio Flowsvaldim.
+
+---
+
 ## Documentação Completa
 
 - **[Guia do Usuário](docs/GUIA_DO_USUARIO.md)** — Passo a passo prático de uso (Roteiros com IA, Teleprompter e Editor Visual).
+- **[Guia de Instalação MCP para Claude](docs/GUIA_MCP_CLAUDE.md)** — Como conectar o Claude Desktop e o Claude Code ao Estúdio Flowsvaldim.
 - **[Arquitetura Técnica](docs/ARQUITETURA.md)** — Detalhes dos módulos Electron/React, motor de portabilidade e pipeline de renderização FFmpeg.
 

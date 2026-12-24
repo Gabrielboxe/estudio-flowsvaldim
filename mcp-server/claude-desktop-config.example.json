@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "estudio-flowsvaldim": {
+      "command": "node",
+      "args": [
+        "C:\\Caminho\\Para\\estudio-flowsvaldim\\mcp-server\\index.mjs"
+      ],
+      "env": {
+        "FLOWSVALDIM_DATA_DIR": "C:\\Caminho\\Para\\Estudio-Flowsvaldim-Dados"
+      }
+    }
+  }
+}

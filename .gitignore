@@ -1,5 +1,6 @@
 # Dependências
 node_modules/
+mcp-server/node_modules/
 
 # Builds e pacotes gerados
 dist/

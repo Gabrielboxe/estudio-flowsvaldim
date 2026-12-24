@@ -1,0 +1,19 @@
+{
+  "name": "estudio-flowsvaldim-mcp",
+  "version": "1.1.0",
+  "description": "Servidor MCP (Model Context Protocol) do Estúdio Flowsvaldim para integração direta com Claude Desktop, Claude Code e clientes MCP.",
+  "type": "module",
+  "main": "index.mjs",
+  "bin": {
+    "estudio-flowsvaldim-mcp": "./index.mjs"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "install:claude": "node scripts/configurar-claude-desktop.mjs",
+    "test": "node test-mcp.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.76"
+  }
+}
